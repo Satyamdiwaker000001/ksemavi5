@@ -2,8 +2,29 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t-2 border-[#141312] bg-[#EFECE5] px-6 pt-16 pb-10 text-[#141312] md:px-12">
-      <div className="mx-auto max-w-[1400px]">
+    <footer className="relative overflow-hidden border-t-2 border-[#141312] bg-[#EFECE5] px-6 pt-16 pb-10 text-[#141312] md:px-12">
+      {/* Plate D: CONTOUR / ELEVATION LINES behind main columns */}
+      <svg
+        viewBox="0 0 800 200"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 right-0 h-44 w-full opacity-[0.06] lg:w-2/3"
+        fill="none"
+      >
+        <path
+          d="M0 160 Q 240 100 480 140 T 800 100"
+          stroke="#141312"
+          strokeWidth="1.2"
+        />
+        <path
+          d="M0 120 Q 260 60 520 100 T 800 60"
+          stroke="#141312"
+          strokeWidth="1.2"
+        />
+        <circle cx="640" cy="95" r="4" fill="#FF4D00" />
+      </svg>
+
+      <div className="relative z-10 mx-auto max-w-[1400px]">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {/* Col 1 */}
           <div className="space-y-4 lg:border-r lg:border-[#D8D3C8] lg:pr-8">
@@ -67,12 +88,12 @@ export function Footer() {
             </h3>
             <ul className="space-y-2 font-mono text-xs text-[#68645D]">
               <li>
-                <Link href="/faq" className="hover:text-[#FF4D00]">
+                <Link href="/privacy" className="hover:text-[#FF4D00]">
                   Privacy
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[#FF4D00]">
+                <Link href="/terms" className="hover:text-[#FF4D00]">
                   Terms
                 </Link>
               </li>
@@ -104,7 +125,7 @@ export function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-14 flex flex-col justify-between gap-4 border-t border-[#141312] pt-6 font-mono text-xs text-[#68645D] sm:flex-row">
+        <div className="relative z-10 mt-14 flex flex-col justify-between gap-4 border-t border-[#141312] bg-[#EFECE5] pt-6 font-mono text-xs text-[#68645D] sm:flex-row">
           <span>Ksemavi5 © 2026. Built in India.</span>
           <span>Built to go higher.</span>
         </div>

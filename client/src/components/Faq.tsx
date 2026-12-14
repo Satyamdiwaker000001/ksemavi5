@@ -21,35 +21,29 @@ const FAQS = [
 
 export function Faq() {
   return (
-    <section className="px-6 py-20 md:px-12">
-      <div className="mx-auto max-w-[1400px]">
-        <div className="mb-10 flex items-baseline justify-between border-b border-[#D8D3C8] pb-4">
-          <h2 className="font-mono text-xs font-bold tracking-widest text-[#141312] uppercase">
-            FAQ
-          </h2>
-          <Link
-            href="/faq"
-            className="font-mono text-xs text-[#68645D] uppercase transition-colors hover:text-[#FF4D00]"
-          >
-            All questions ↗
-          </Link>
-        </div>
+    <section className="px-6 py-16 md:px-12">
+      <div className="mb-8 flex items-baseline justify-between border-b border-[#141312]/20 pb-4">
+        <h2 className="font-mono text-xs font-bold tracking-widest text-[#141312] uppercase">
+          FAQ
+        </h2>
+        <Link
+          href="/faq"
+          className="font-mono text-xs text-[#68645D] uppercase transition-colors hover:text-[#FF4D00]"
+        >
+          All questions ↗
+        </Link>
+      </div>
 
-        <div className="divide-y divide-[#D8D3C8] border-b border-[#D8D3C8]">
-          {FAQS.map((item) => (
-            <div
-              key={item.q}
-              className="grid grid-cols-1 gap-3 py-5 lg:grid-cols-12"
-            >
-              <h3 className="font-serif text-2xl text-[#141312] lg:col-span-5">
-                {item.q}
-              </h3>
-              <p className="text-sm leading-relaxed text-[#68645D] lg:col-span-7">
-                {item.a}
-              </p>
-            </div>
-          ))}
-        </div>
+      <div className="divide-y divide-[#141312]/20 border-b border-[#141312]/20">
+        {FAQS.map((item) => (
+          <div
+            key={item.q}
+            className="grid grid-cols-1 gap-3 py-5 md:grid-cols-[1fr_1.2fr]"
+          >
+            <h3 className="font-serif text-2xl text-[#141312]">{item.q}</h3>
+            <p className="text-sm leading-relaxed text-[#68645D]">{item.a}</p>
+          </div>
+        ))}
       </div>
     </section>
   );

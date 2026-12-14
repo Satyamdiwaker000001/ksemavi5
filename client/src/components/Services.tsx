@@ -52,7 +52,7 @@ export function Services() {
 
       gsap.fromTo(
         ".toc-row",
-        { y: 16, opacity: 0 },
+        { y: 12, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -75,53 +75,51 @@ export function Services() {
     <section
       ref={sectionRef}
       id="services"
-      className="border-b border-[#141312] px-6 py-20 md:px-12"
+      className="border-b border-[#141312]/25 px-6 py-16 md:px-12"
     >
-      <div className="mx-auto max-w-[1400px]">
-        <div className="toc-rule mb-10 flex items-baseline justify-between border-b border-[#D8D3C8] pb-4">
-          <h2 className="font-mono text-xs font-bold tracking-widest text-[#141312] uppercase">
-            Services
-          </h2>
+      <div className="toc-rule mb-8 flex items-baseline justify-between border-b border-[#141312]/20 pb-4">
+        <h2 className="font-mono text-xs font-bold tracking-widest text-[#141312] uppercase">
+          Services
+        </h2>
+        <Link
+          href="/services"
+          className="font-mono text-xs text-[#68645D] uppercase transition-colors hover:text-[#FF4D00]"
+        >
+          All services ↗
+        </Link>
+      </div>
+
+      <div>
+        {SERVICES.map((service) => (
           <Link
+            key={service.index}
             href="/services"
-            className="font-mono text-xs text-[#68645D] uppercase transition-colors hover:text-[#FF4D00]"
+            className="toc-row group grid grid-cols-1 items-baseline gap-2 border-b border-[#141312]/20 px-2 py-7 transition-colors hover:bg-[#EFECE5] md:grid-cols-[48px_1fr_auto] md:gap-4"
           >
-            All services ↗
-          </Link>
-        </div>
+            <span className="font-mono text-xs font-bold text-[#141312] transition-colors group-hover:text-[#FF4D00]">
+              {service.index}
+            </span>
 
-        <div className="divide-y divide-[#D8D3C8] border-b border-[#D8D3C8]">
-          {SERVICES.map((service) => (
-            <Link
-              key={service.index}
-              href="/services"
-              className="toc-row group flex flex-col justify-between gap-3 px-2 py-7 transition-all duration-200 hover:bg-[#EFECE5] hover:pl-4 md:flex-row md:items-baseline md:gap-0"
-            >
-              <div className="flex items-baseline gap-5">
-                <span className="font-mono text-xs text-[#68645D] transition-colors group-hover:text-[#FF4D00]">
-                  {service.index}
-                </span>
-                <h3 className="font-serif text-3xl text-[#141312] md:text-4xl">
-                  {service.title}
-                </h3>
-              </div>
-
-              <div
+            <div className="flex items-baseline">
+              <h3 className="font-serif text-3xl text-[#141312] md:text-4xl">
+                {service.title}
+              </h3>
+              <span
                 aria-hidden="true"
-                className="mx-6 mb-2 hidden flex-1 border-b border-dotted border-[#141312]/40 md:block"
+                className="mx-6 mb-1.5 hidden flex-1 border-b border-dotted border-[#141312]/45 md:block"
               />
+            </div>
 
-              <div className="flex items-baseline justify-between gap-4 md:justify-end">
-                <p className="font-mono text-xs text-[#68645D] md:text-right">
-                  {service.description}
-                </p>
-                <span className="font-mono text-xs text-[#FF4D00] opacity-0 transition-opacity group-hover:opacity-100">
-                  ↗
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
+            <div className="flex items-baseline justify-between gap-3 md:justify-end">
+              <p className="font-mono text-xs text-[#68645D]">
+                {service.description}
+              </p>
+              <span className="font-mono text-xs text-[#FF4D00] opacity-0 transition-opacity group-hover:opacity-100">
+                ↗
+              </span>
+            </div>
+          </Link>
+        ))}
       </div>
     </section>
   );

@@ -23,7 +23,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ksemavi5 — Issue 01 · Independent Digital Studio",
+  title: "Kṣemavi5",
   description:
     "Built to run. Not to demo. Independent digital studio in India building custom software, security engineering, and SaaS tools.",
 };

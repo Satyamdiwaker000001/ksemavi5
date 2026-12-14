@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-[#F7F5F0] text-[#141312]">
       <Navbar />
-      <main>
+      <main className="mx-auto max-w-[1360px] border-x border-[#141312]/15">
         <Hero />
         <Services />
         <ProductsWork />

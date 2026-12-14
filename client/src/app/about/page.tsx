@@ -68,8 +68,9 @@ export default function AboutPage() {
                   className="object-cover object-top mix-blend-multiply grayscale contrast-110 brightness-95 sepia-[0.12]"
                 />
               </div>
-              <figcaption className="font-mono mt-3 border-t border-[#D8D3C8] pt-2.5 text-[10px] tracking-wider text-[#68645D] uppercase">
-                Satyam Diwaker — Founder, Ksemavi5 · India
+              <figcaption className="font-mono mt-3 flex justify-between border-t border-[#D8D3C8] pt-2.5 text-[10px] tracking-wider text-[#68645D] uppercase">
+                <span>Satyam Diwaker — Founder, Ksemavi5</span>
+                <span>India</span>
               </figcaption>
             </figure>
 
